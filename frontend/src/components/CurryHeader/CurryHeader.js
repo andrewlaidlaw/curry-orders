@@ -12,8 +12,12 @@ import {
   SideNav,
   SideNavItems,
   HeaderSideNavItems,
+  HeaderPanel,
+  Switcher,
+  SwitcherItem,
+  SwitcherDivider
 } from '@carbon/react';
-import { Notification, UserAvatar } from '@carbon/react/icons';
+import { UserAvatar, Logout } from '@carbon/react/icons';
 import { Link } from 'react-router-dom';
 import sedoslogo from '../../sedoslogo.png';
 
@@ -28,32 +32,44 @@ const CurryHeader = (props) => (
           isActive={isSideNavExpanded}
         />
         <HeaderName as={Link} to="/" prefix="">
-          <img aria-label="sedos logo" src={sedoslogo}/> &nbsp; Curry Ordering
+          <img aria-label="sedos logo" src={sedoslogo} /> &nbsp; Curry Ordering
         </HeaderName>
-        <HeaderNavigation aria-label="Order your food">
-          <HeaderMenuItem as={Link} to="/">Order your food {props.userName ? '[' + props.userName + ']' : ''}</HeaderMenuItem>
-        </HeaderNavigation>
-        <HeaderNavigation aria-label="Current orders">
-          <HeaderMenuItem as={Link} to="/current">Current orders</HeaderMenuItem>
-        </HeaderNavigation>
-        <SideNav
-          aria-label="Side navigation"
-          expanded={isSideNavExpanded}
-          isPersistent={false}
-        >
-          <SideNavItems>
-            <HeaderSideNavItems aria-label="Current orders">
-              <HeaderMenuItem as={Link} to="/current">Current orders</HeaderMenuItem>
-            </HeaderSideNavItems>
-          </SideNavItems>
-        </SideNav>
-        <HeaderGlobalBar>
-          <HeaderGlobalAction aria-label="Logout" tooltipAlignment="end">
-            <a href="/">
-            <UserAvatar size={20} />
-            </a>
-          </HeaderGlobalAction>
-        </HeaderGlobalBar>
+        {props.loggedin && (
+          <HeaderNavigation aria-label="Order your food">
+            <HeaderMenuItem as={Link} to="/">Order your food {props.userName ? '[' + props.userName + ']' : ''}</HeaderMenuItem>
+          </HeaderNavigation>)}
+        {props.loggedin && (
+          <HeaderNavigation aria-label="Current orders">
+            <HeaderMenuItem as={Link} to="/current">Current orders</HeaderMenuItem>
+          </HeaderNavigation>)}
+        {props.loggedin && (
+          <SideNav
+            aria-label="Side navigation"
+            expanded={isSideNavExpanded}
+            isPersistent={false}
+          >
+            <SideNavItems>
+              <HeaderSideNavItems aria-label="Order your food">
+                <HeaderMenuItem as={Link} to="/">Order your food</HeaderMenuItem>
+              </HeaderSideNavItems>
+              <HeaderSideNavItems aria-label="Current orders">
+                <HeaderMenuItem as={Link} to="/current">Current orders</HeaderMenuItem>
+              </HeaderSideNavItems>
+            </SideNavItems>
+          </SideNav>)}
+        {props.loggedin && (
+          <HeaderGlobalBar>
+            <HeaderGlobalAction aria-label="Change name" as={Link} to='/changename'>
+              <UserAvatar size={20} />
+            </HeaderGlobalAction>
+            <HeaderGlobalAction aria-label="Logout" tooltipAlignment="end">
+              <a href="/">
+                <Logout size={20} />
+              </a>
+            </HeaderGlobalAction>
+          </HeaderGlobalBar>
+
+        )}
       </Header>
     )}
   />

@@ -102,6 +102,13 @@ app.get('/api/order/:orderid/removeorder', async (req, res) => {
     res.json(result);
 })
 
+app.get('/api/order/:orderid/changename/:name', async (req, res) => {
+    let matchdoc = { "orderid": req.params.orderid };
+    let updatedoc = { $set : { "name": req.params.name } };
+    let result = await updaterecord(matchdoc, updatedoc);
+    res.json(result);
+})
+
 app.get('/api/order/:orderid/bill', (req, res) => {
 
 })
