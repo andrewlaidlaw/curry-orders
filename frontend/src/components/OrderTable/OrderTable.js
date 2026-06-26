@@ -23,9 +23,9 @@ const OrderTable = (props) => {
         { key: 'name', header: 'Name' },
         { key: 'starter', header: 'Starter' },
         { key: 'main', header: 'Main Course' },
-        { key: 'rice', header: 'Rice' },
+        { key: 'rice', header: 'Rice and Bread' },
         // {key: 'drinks', header: 'Drinks'},
-        { key: 'other', header: 'Other' }
+        { key: 'other', header: 'Sides' }
     ];
 
     const [rows, setRows] = useState([

@@ -14,7 +14,7 @@ const mongoUser = process.env.DATABASE_USER;
 const mongoPassword = process.env.DATABASE_PASSWORD;
 //const mongoCollection = process.env.database_collection;
 
-const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api/menu"
+const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api"
 
 // const mongoDatabase = "orders";
 const mongoCollection = "orders";
@@ -329,7 +329,7 @@ async function menuitemcategorisation(items, itemdetails) {
                 } else {
                     result.main = menuitem.itemname;
                 }
-            } else if (menuitem.category == "Rice") {
+            } else if (menuitem.category == "Rice & Naan Breads") {
                 if (result.rice) {
                     result.rice = result.rice + ", " + menuitem.itemname;
                 } else {

@@ -57,6 +57,7 @@ function App() {
   const loginAction = async () => {
     var orderid = '';
     var name = '';
+    var tokendata = '';
     try {
       const tokens = await appID.signin();
       setErrorState(false);
@@ -66,10 +67,12 @@ function App() {
       setUserSub(tokens.idTokenPayload.sub);
       orderid = await tokens.idTokenPayload.sub;
       name = await tokens.idTokenPayload.name;
+      tokendata = await tokens.idTokenPayload;
     } catch (e) {
       setErrorState(true);
       setErrorMessage(e.message);
     } finally {
+      console.log(tokendata);
       const checked = await orderExistCheck(orderid, name);
     }
   };
