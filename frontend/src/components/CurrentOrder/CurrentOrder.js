@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TableRow, Table, TableBody, TableCell, Button } from '@carbon/react';
+import { TableRow, Table, TableBody, TableCell, Button, DataTableSkeleton } from '@carbon/react';
 import { TrashCan } from '@carbon/icons-react';
 
 const tip = 0.1; // 10%
@@ -10,9 +10,11 @@ const CurrentOrder = (props) => {
     const ordernumber = props.userSub;
     
     const [myOrder, setMyOrder] = useState({"itemdetails":[{"itemname":"Name"}],"pricetotal":20.00, });
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const fetchdata = async () => {
+            setIsLoading(true);
             var json = [{"name": "Nothing yet", "id": 1, "categoryId": "none"}];
             var data = await fetch(props.orderapiurl + '/fullorder/' + ordernumber)
                 .catch(console.error);
@@ -21,6 +23,7 @@ const CurrentOrder = (props) => {
             // console.log(json);
             // if (json.itemdetails == null) {json.itemdetails = []};
             setMyOrder(json);
+            setIsLoading(false);
         };
         fetchdata()
             .catch(console.error);
@@ -48,6 +51,7 @@ const CurrentOrder = (props) => {
     }
 
     async function removeitem(itemid, orderid) {
+        setIsLoading(true);
         const fetchdata = async () => {
             var json = [{"name": "Nothing yet", "id": 1, "categoryId": "none"}];
             var data = await fetch(props.orderapiurl + '/order/' + orderid + '/removeitem/' + itemid)
@@ -65,7 +69,16 @@ const CurrentOrder = (props) => {
     <div>
         <h1 className='current-order__heading'>Your order</h1>
         <p>This is the current contents of your order.</p>
-        <OrderList itemdetails={myOrder.itemdetails} pricetotal={myOrder.pricetotal} orderid={myOrder.orderid}/>
+        {isLoading ? (
+            <DataTableSkeleton
+                columnCount={3}
+                rowCount={3}
+                showHeader={false}
+                showToolbar={false}
+            />
+        ) : (
+            <OrderList itemdetails={myOrder.itemdetails} pricetotal={myOrder.pricetotal} orderid={myOrder.orderid}/>
+        )}
         <p>A {tip*100}% tip has been added to your total price.</p>
     </div>)
 };
