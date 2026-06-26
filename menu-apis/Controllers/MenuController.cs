@@ -12,10 +12,14 @@ public class MenuController : ControllerBase
     public static String GetEnvironmentVariable(string name, string defaultValue)
         => Environment.GetEnvironmentVariable(name) ?? defaultValue;
 
-    private static String dbServer = GetEnvironmentVariable("DB_HOST", "localhost");
-    private static String dbUser = GetEnvironmentVariable("DB_USER", "root");
-    private static String dbPassword = GetEnvironmentVariable("DB_PASS", "abc1234");
-    private static String dbDatabase = GetEnvironmentVariable("DB_DATABASE", "menu");
+    private static String dbServer = GetEnvironmentVariable("DB_HOST", null) 
+        ?? throw new InvalidOperationException("DB_HOST environment variable is required");
+    private static String dbUser = GetEnvironmentVariable("DB_USER", null)
+        ?? throw new InvalidOperationException("DB_USER environment variable is required");
+    private static String dbPassword = GetEnvironmentVariable("DB_PASS", null)
+        ?? throw new InvalidOperationException("DB_PASS environment variable is required");
+    private static String dbDatabase = GetEnvironmentVariable("DB_DATABASE", null)
+        ?? throw new InvalidOperationException("DB_DATABASE environment variable is required");
 
     private MySqlConnectionStringBuilder _connectionString = new MySqlConnectionStringBuilder
         {
@@ -50,9 +54,14 @@ public class MenuController : ControllerBase
         return Ok(Items);
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:int:min(1)}")]
     public async Task<ActionResult> Get(int id)
     {
+        if (id <= 0)
+        {
+            return BadRequest("Invalid ID. ID must be a positive integer.");
+        }
+
         var item = new Item {};
         
         using (var conn = new MySqlConnection(_connectionString.ConnectionString))
@@ -60,7 +69,8 @@ public class MenuController : ControllerBase
                 await conn.OpenAsync();
                 using (var command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM menu WHERE id= " + id + ";";
+                    command.CommandText = "SELECT * FROM menu WHERE id = @id";
+                    command.Parameters.AddWithValue("@id", id);
                     using (var reader = await command.ExecuteReaderAsync())
                     {
                         while (await reader.ReadAsync())
