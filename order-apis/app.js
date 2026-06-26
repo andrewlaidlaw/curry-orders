@@ -14,7 +14,7 @@ const mongoUser = process.env.DATABASE_USER;
 const mongoPassword = process.env.DATABASE_PASSWORD;
 //const mongoCollection = process.env.database_collection;
 
-const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api/"
+const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api/menu"
 
 // const mongoDatabase = "orders";
 const mongoCollection = "orders";
@@ -41,28 +41,6 @@ const hostname = "0.0.0.0";
 app.get('/', (req, res) => {
     res.send("ok");
 });
-
-// Searches $mongoCollection collection using query modifier from HTTP query
-app.get('/findone', async (req, res) => {
-    async function findone(findQuery) {
-        var result = ""
-        try {
-            await client.connect();
-            console.log("connected");
-            const collection = client.db(mongoDatabase).collection(mongoCollection);
-            console.log("collection set as " + mongoCollection);
-            result = await collection.findOne(findQuery);
-            console.log("search completed");
-        } finally {
-            await client.close();
-            console.log("client closed");
-        }
-        console.log("returning result:");
-        console.log(result);
-        res.send(result);
-    }
-    findone(req.query).catch(console.dir);
-})
 
 app.get('/api/order/neworder/:orderid/:name', async (req, res) => {
     let document = { "name": req.params.name, "orderid": req.params.orderid, "items": [] };
@@ -330,8 +308,8 @@ async function menuitemcategorisation(items, itemdetails) {
                 }
             } else if (menuitem.category == "Vegetarian Specials") {
                 // work with starter / main split
-                console.log(menuitem.itemname.slice(-4));
-                if (menuitem.itemname.slice(-4) == "main") {
+                console.log(menuitem.itemname.slice(-6));
+                if (menuitem.itemname.slice(-6) == "(main)") {
                     if (result.main) {
                         result.main = result.main + ", " + menuitem.itemname;
                     } else {

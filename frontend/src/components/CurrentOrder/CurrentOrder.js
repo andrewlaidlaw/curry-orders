@@ -33,6 +33,7 @@ const CurrentOrder = (props) => {
                         {props.itemdetails.map((item, index) =>
                             <TableRow key={index} id={item.itemid}>
                             <TableCell className='menuitem__name'>{item.itemname}</TableCell>
+                            <TableCell className='menuitem__name' align='right'>£{item.itemprice}</TableCell>
                             <TableCell className='menuitem__name' align='right'>
                                 <Button renderIcon={TrashCan} size='sm' kind="tertiary" iconDescription="Remove" tooltipAlignment="end" onClick={() => removeitem(item.itemid, props.orderid)}>Remove</Button>
                                 </TableCell>

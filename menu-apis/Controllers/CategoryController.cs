@@ -9,7 +9,7 @@ namespace menu_apis.Controllers;
 public class CategoryController : ControllerBase
 {
 
-    public static String GetEnvironmentVariable(string name, string defaultValue)
+    public static string? GetEnvironmentVariable(string name, string? defaultValue)
         => Environment.GetEnvironmentVariable(name) ?? defaultValue;
 
     private static String dbServer = GetEnvironmentVariable("DB_HOST", null) 
@@ -74,7 +74,7 @@ public class CategoryController : ControllerBase
                     {
                         while (await reader.ReadAsync())
                         {
-                            var item = new ShortItem { Id = reader.GetInt32(0), Name = reader.GetString(1), Price = reader.GetDouble(2) };
+                            var item = new ShortItem { ItemId = reader.GetInt32(0), ItemName = reader.GetString(1), ItemPrice = reader.GetDouble(2) };
                             Items.Add(item);
                         }
                     }

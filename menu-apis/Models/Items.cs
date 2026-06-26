@@ -2,22 +2,22 @@ namespace menu_apis.Models;
 
 public class Item
 {
-    public string Name { get; set; } = "Unknown";
+    public string ItemName { get; set; } = "Unknown";
 
-    public double Price { get; set; } = 0;
+    public double ItemPrice { get; set; } = 0;
 
-    public string? Description { get; set; } 
+    public string? ItemDescription { get; set; } 
 
-    public int Id { get; set; }
+    public int ItemId { get; set; }
 }
 
 public class ShortItem
 {
-    public string Name { get; set; } = "Unknown";
+    public string ItemName { get; set; } = "Unknown";
 
-    public double Price { get; set; } = 0;
+    public double ItemPrice { get; set; } = 0;
 
-    public int Id { get; set; }
+    public int ItemId { get; set; }
 }
 
 public class Category

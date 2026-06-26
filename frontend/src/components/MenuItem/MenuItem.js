@@ -33,6 +33,7 @@ const MenuItem = (props) => {
                 {name}
             </TableCell>
             <TableCell md={1} lg={4} sm={1} className='menuitem__price'>£{props.itemprice.toFixed(2)}</TableCell>
+            {/* <TableCell md={1} lg={4} sm={1} className='menuitem__price'>£{props.itemprice}</TableCell> */}
             <TableCell md={1} lg={2} sm={1} className='menuitem__add'>
                 <Button renderIcon={Add} kind='tertiary' size='sm' onClick={() => additem(props.itemid, props.orderid)}>Add</Button>
                 </TableCell>

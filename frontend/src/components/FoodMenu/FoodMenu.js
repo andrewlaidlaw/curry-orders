@@ -28,6 +28,7 @@ const FoodMenu = (props) => {
                 .catch(console.error);
             json = await data.json()
                 .catch(console.error);
+            console.log(json);
             setMenu(json);
         };
         // Set skeleton view
@@ -53,7 +54,7 @@ const FoodMenu = (props) => {
 
 const FoodItemList = (props) => {
     return (
-        <AccordionItem title={props.name} key={props.id} className='foodmenu__accordion'>
+        <AccordionItem title={props.name} key={props.key} className='foodmenu__accordion'>
             <Table className='foodmenu__table' size='md'>
                 <TableHead className='foodmenu__tablehead'>
                     <TableRow>
@@ -63,9 +64,10 @@ const FoodItemList = (props) => {
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {props.items.map((item) => 
-                        <MenuItem key={item.itemid} id={item.itemid} itemname={item.itemname} itemdescription={item.itemdescription} itemprice={item.itemprice} orderid={props.orderid} itemid={item.itemid} setRender={props.setRender} orderapiurl={props.orderapiurl}/>
-                        )
+                    {
+                     props.items.map((item) => 
+                         <MenuItem key={item.itemid} id={item.itemid} itemname={item.itemname} itemdescription={item.itemdescription} itemprice={item.itemprice} orderid={props.orderid} itemid={item.itemid} setRender={props.setRender} orderapiurl={props.orderapiurl}/>
+                         )
                     }
                 </TableBody>
             </Table>
