@@ -1,0 +1,89 @@
+# menu-population OpenShift Job manifest
+#
+# Prerequisites
+# -------------
+# 1. Create the Secret that holds credentials:
+#
+#    oc create secret generic menu-population-secret \
+#      --from-literal=DATABASE_USER=<user> \
+#      --from-literal=DATABASE_PASSWORD=<password> \
+#      --from-literal=DATABASE_HOST=<host> \
+#      --from-literal=DATABASE_NAME=<dbname> \
+#      --from-literal=MENU_URL=https://example.com/our-menu/
+#
+# 2. Replace <IMAGE> below with the actual container image reference,
+#    e.g. image-registry.openshift-image-registry.svc:5000/<project>/menu-population:latest
+#
+# Run the Job
+# -----------
+#    oc apply -f openshift-job.yaml
+#    oc logs -l job-name=menu-population-import --follow
+#
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: menu-population-import
+  labels:
+    app: menu-population
+spec:
+  # Retry up to 2 times on failure before marking the Job as failed
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: menu-population
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: menu-population
+          image: <IMAGE>
+          command: ["python", "main.py"]
+          envFrom:
+            - secretRef:
+                name: menu-population-secret
+          # Optional: tune resource requests/limits to suit your cluster
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
+# ---
+# Uncomment the block below to run the import on a schedule instead.
+#
+# apiVersion: batch/v1
+# kind: CronJob
+# metadata:
+#   name: menu-population-cronjob
+#   labels:
+#     app: menu-population
+# spec:
+#   # Run every day at 03:00 UTC
+#   schedule: "0 3 * * *"
+#   concurrencyPolicy: Forbid
+#   jobTemplate:
+#     spec:
+#       backoffLimit: 2
+#       template:
+#         metadata:
+#           labels:
+#             app: menu-population
+#         spec:
+#           restartPolicy: Never
+#           containers:
+#             - name: menu-population
+#               image: <IMAGE>
+#               command: ["python", "main.py"]
+#               envFrom:
+#                 - secretRef:
+#                     name: menu-population-secret
+#               resources:
+#                 requests:
+#                   cpu: "100m"
+#                   memory: "128Mi"
+#                 limits:
+#                   cpu: "500m"
+#                   memory: "256Mi"

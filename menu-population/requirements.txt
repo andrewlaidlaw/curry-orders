@@ -1,4 +1,2 @@
-gunicorn
-Flask[async]
 bs4
 mariadb
