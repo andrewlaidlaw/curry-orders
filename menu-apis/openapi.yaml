@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: Curry Orders Menu API
+  description: >
+    REST API for reading menu items and categories.
+    All data is sourced from a MySQL database configured via environment
+    variables (DB_HOST, DB_USER, DB_PASS, DB_DATABASE).
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: Default base path
+
+tags:
+  - name: Menu
+    description: Individual menu items
+  - name: Category
+    description: Menu categories and the items within them
+
+paths:
+
+  /menu:
+    get:
+      tags: [Menu]
+      summary: List all menu items
+      operationId: menu_getAll
+      responses:
+        "200":
+          description: A list of all menu items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Item"
+              example:
+                - id: 1
+                  name: "Chicken Tikka Masala"
+                  description: "A creamy, spiced tomato sauce with tender chicken"
+                  price: 12.99
+                - id: 2
+                  name: "Garlic Naan"
+                  description: "Freshly baked flatbread with garlic butter"
+                  price: 2.49
+
+  /menu/{id}:
+    get:
+      tags: [Menu]
+      summary: Get a single menu item by ID
+      operationId: menu_getById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The menu item ID (must be a positive integer)
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        "200":
+          description: The requested menu item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+              example:
+                id: 1
+                name: "Chicken Tikka Masala"
+                description: "A creamy, spiced tomato sauce with tender chicken"
+                price: 12.99
+        "400":
+          description: Invalid ID — must be a positive integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Item not found
+
+  /category:
+    get:
+      tags: [Category]
+      summary: List all categories
+      operationId: category_getAll
+      responses:
+        "200":
+          description: A list of all menu categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+              example:
+                - id: 1
+                  categoryId: "starters"
+                  name: "Starters"
+                - id: 2
+                  categoryId: "mains"
+                  name: "Main Courses"
+
+  /category/{id}:
+    get:
+      tags: [Category]
+      summary: List menu items belonging to a category
+      operationId: category_getItems
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The category ID (must be a positive integer)
+          schema:
+            type: integer
+            minimum: 1
+          example: 2
+      responses:
+        "200":
+          description: A list of menu items in the given category (short form — no description)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShortItem"
+              example:
+                - id: 1
+                  name: "Chicken Tikka Masala"
+                  price: 12.99
+                - id: 3
+                  name: "Lamb Rogan Josh"
+                  price: 13.49
+        "400":
+          description: Invalid ID — must be a positive integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+components:
+  schemas:
+
+    Item:
+      type: object
+      description: A full menu item including description
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Chicken Tikka Masala"
+        description:
+          type: string
+          nullable: true
+          example: "A creamy, spiced tomato sauce with tender chicken"
+        price:
+          type: number
+          format: double
+          example: 12.99
+
+    ShortItem:
+      type: object
+      description: A condensed menu item (no description field)
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Chicken Tikka Masala"
+        price:
+          type: number
+          format: double
+          example: 12.99
+
+    Category:
+      type: object
+      description: A menu category
+      properties:
+        id:
+          type: integer
+          example: 1
+        categoryId:
+          type: string
+          description: Short slug identifier for the category
+          example: "starters"
+        name:
+          type: string
+          example: "Starters"
+
+    ProblemDetails:
+      type: object
+      description: RFC 7807 problem details (ASP.NET Core default error shape)
+      properties:
+        type:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        status:
+          type: integer
+          nullable: true
+        detail:
+          type: string
+          nullable: true
+        instance:
+          type: string
+          nullable: true
