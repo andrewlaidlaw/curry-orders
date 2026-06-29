@@ -8,21 +8,14 @@ All services are configured exclusively through environment variables. No creden
 
 ### Build-time variables
 
-Set these in the shell (or CI pipeline) before running `yarn build`.
+Set these in the shell (or CI pipeline) before running `yarn build` or `yarn start`.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `REACT_APP_CLIENTID` | ✅ | IBM AppID OAuth2 client ID |
 | `REACT_APP_ENDPOINT` | ✅ | IBM AppID OIDC discovery endpoint URL |
-
-### Runtime variables
-
-Injected into the browser via [`frontend/build/config.js`](../frontend/build/config.js), which sets values on the `window` object before React boots.
-
-| `window` property | Description |
-|-------------------|-------------|
-| `window.ORDERAPIURL` | Base URL for Order APIs (e.g. `https://orders.example.com`) |
-| `window.MENUAPIURL` | Base URL for Menu APIs (e.g. `https://menu.example.com`) |
+| `REACT_APP_ORDER_API` | ✅ | Base URL for Order APIs (e.g. `https://orders.example.com/api`) |
+| `REACT_APP_MENU_API` | ✅ | Base URL for Menu APIs (e.g. `https://menu.example.com/api/menu`) |
 
 ---
 

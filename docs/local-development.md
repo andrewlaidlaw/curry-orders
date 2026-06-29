@@ -101,11 +101,11 @@ yarn install
 
 REACT_APP_CLIENTID=<your-appid-client-id> \
 REACT_APP_ENDPOINT=<your-appid-discovery-url> \
+REACT_APP_ORDER_API=http://localhost:8080/api \
+REACT_APP_MENU_API=http://localhost:5014/api/menu \
 yarn start
 # Opens http://localhost:3000 in your browser
 ```
-
-> **API URL config:** In development, the frontend reads `window.ORDERAPIURL` and `window.MENUAPIURL` from [`frontend/build/config.js`](../frontend/build/config.js). Edit that file to point at your local services, or set them on the `window` object in the browser console.
 
 ---
 

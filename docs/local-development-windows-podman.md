@@ -129,21 +129,7 @@ The service listens on http://localhost:8080.
 
 ---
 
-## Step 5 — Configure the Frontend API URLs
-
-Before starting the frontend, edit [`frontend/build/config.js`](../frontend/build/config.js) to point at your local services. The file already contains the local URLs as commented-out lines — swap them with the production URLs:
-
-```js
-// frontend/build/config.js
-window.ORDERAPIURL = "http://localhost:8080/api";
-window.MENUAPIURL  = "http://localhost:5014/api/menu";
-```
-
-Save the file. React dev server picks this up automatically on next load.
-
----
-
-## Step 6 — Start the Frontend
+## Step 5 — Start the Frontend
 
 Open a new PowerShell terminal. You will need your IBM AppID credentials.
 
@@ -151,8 +137,10 @@ Open a new PowerShell terminal. You will need your IBM AppID credentials.
 cd frontend
 yarn install
 
-$env:REACT_APP_CLIENTID = "<your-appid-client-id>"
-$env:REACT_APP_ENDPOINT = "<your-appid-discovery-url>"
+$env:REACT_APP_CLIENTID  = "<your-appid-client-id>"
+$env:REACT_APP_ENDPOINT  = "<your-appid-discovery-url>"
+$env:REACT_APP_ORDER_API = "http://localhost:8080/api"
+$env:REACT_APP_MENU_API  = "http://localhost:5014/api/menu"
 
 yarn start
 ```
