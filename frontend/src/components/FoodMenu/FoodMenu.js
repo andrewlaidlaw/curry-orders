@@ -14,19 +14,18 @@ const FoodMenu = (props) => {
     useEffect(() => {
         const fetchdata = async () => {
             setIsLoading(true);
-            var json = [];
-            var data = await fetch(menuapiurl)
-                .catch(console.error);
-            json = await data.json()
-                .catch(console.error);
-            console.log(json);
-            setMenu(json);
-            setIsLoading(false);
+            try {
+                const data = await fetch(menuapiurl);
+                const json = await data.json();
+                setMenu(json);
+            } catch (e) {
+                console.error(e);
+            } finally {
+                setIsLoading(false);
+            }
         };
-        fetchdata()
-            .catch(console.error);
-
-        }, [props.userSub]);
+        fetchdata();
+        }, [menuapiurl]);
 
     return (
         <Grid>

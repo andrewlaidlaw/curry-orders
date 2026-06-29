@@ -1,53 +1,33 @@
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import { Grid, Column, Form, TextInput, Button } from '@carbon/react';
 
-class ChangeNameform extends Component {
-  constructor(props) {
-    super(props);
-    this.reset();
-  }
+const ChangeNameform = (props) => {
+  const [userName, setUserName] = useState(props.userName);
 
-  reset() {
-    this.state = {
-      userName: this.props.userName,
-      setUserName: this.props.setUserName,
-      orderapiurl: this.props.orderapiurl,
-      userSub: this.props.userSub
-    };
-  }
+  const updateInputValue = (event) => {
+    setUserName(event.target.value);
+  };
 
-  updateInputValue(event) {
-    const value = event.target.value;
-    this.setState({
-      userName: value
-    });
-  }
-
-  async changeUserName(event) {
+  const changeUserName = async (event) => {
     event.preventDefault();
-    const newUserName = this.state.userName;
-    console.log(this.state.orderapiurl + '/order/' + this.state.userSub + '/changename/' + newUserName);
-    var data = await fetch(this.props.orderapiurl + '/order/' + this.props.userSub + '/changename/' + newUserName)
-      .catch(console.error);
-    let json = await data.json()
-      .catch(console.error);
-    console.log(json);
-    this.props.setUserName(newUserName);
-    
-  }
+    try {
+      const data = await fetch(props.orderapiurl + '/order/' + props.userSub + '/changename/' + userName);
+      await data.json();
+      props.setUserName(userName);
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
-  render(props) {
-    return (
-      <Form aria-label="Change Name Form">
-        <TextInput id='username' className='order-page__sub-content' labelText='Your name' value={this.state.userName} onChange={evt => this.updateInputValue(evt)} />
-        <Button type="submit" className='order-page__sub-content'  onClick={event => this.changeUserName(event)}>
-          Submit
-        </Button>
-      </Form>
-    )
-  }
-
-}
+  return (
+    <Form aria-label="Change Name Form">
+      <TextInput id='username' className='order-page__sub-content' labelText='Your name' value={userName} onChange={updateInputValue} />
+      <Button type="submit" className='order-page__sub-content' onClick={changeUserName}>
+        Submit
+      </Button>
+    </Form>
+  );
+};
 
 
 

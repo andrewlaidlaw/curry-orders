@@ -3,7 +3,27 @@ import { TableRow, Table, TableBody, TableCell, Button, DataTableSkeleton } from
 import { TrashCan } from '@carbon/icons-react';
 
 const tip = 0.1; // 10%
-// const orderapiurl = 'http://localhost:8080/api'
+
+const OrderList = ({ itemdetails, pricetotal, orderid, onRemove }) => {
+    return (
+        <div><Table className='foodmenu__table' size='md'>
+            <TableBody>
+                    {itemdetails.map((item, index) =>
+                        <TableRow key={index} id={item.itemid}>
+                        <TableCell className='menuitem__name'>{item.itemname}</TableCell>
+                        <TableCell className='menuitem__name' align='right'>£{item.itemprice}</TableCell>
+                        <TableCell className='menuitem__name' align='right'>
+                            <Button renderIcon={TrashCan} size='sm' kind="tertiary" iconDescription="Remove" tooltipAlignment="end" onClick={() => onRemove(item.itemid, orderid)}>Remove</Button>
+                            </TableCell>
+                        </TableRow>
+                        )
+                    }
+            </TableBody>
+        </Table>
+        <h2 className='current-order__price'>Order cost: £{(pricetotal * (1 + tip)).toFixed(2)}</h2>
+        </div>
+    );
+};
 
 const CurrentOrder = (props) => {
 
@@ -15,54 +35,28 @@ const CurrentOrder = (props) => {
     useEffect(() => {
         const fetchdata = async () => {
             setIsLoading(true);
-            var json = [{"name": "Nothing yet", "id": 1, "categoryId": "none"}];
-            var data = await fetch(props.orderapiurl + '/fullorder/' + ordernumber)
-                .catch(console.error);
-            json = await data.json()
-                .catch(console.error);
-            // console.log(json);
-            // if (json.itemdetails == null) {json.itemdetails = []};
-            setMyOrder(json);
-            setIsLoading(false);
+            try {
+                const data = await fetch(props.orderapiurl + '/fullorder/' + ordernumber);
+                const json = await data.json();
+                setMyOrder(json);
+            } catch (e) {
+                console.error(e);
+            } finally {
+                setIsLoading(false);
+            }
         };
-        fetchdata()
-            .catch(console.error);
+        fetchdata();
         }, [props.render, props.userSub]);
-
-    const OrderList = (props) => {
-        return (
-            <div><Table className='foodmenu__table' size='md'>
-                <TableBody>
-                        {props.itemdetails.map((item, index) =>
-                            <TableRow key={index} id={item.itemid}>
-                            <TableCell className='menuitem__name'>{item.itemname}</TableCell>
-                            <TableCell className='menuitem__name' align='right'>£{item.itemprice}</TableCell>
-                            <TableCell className='menuitem__name' align='right'>
-                                <Button renderIcon={TrashCan} size='sm' kind="tertiary" iconDescription="Remove" tooltipAlignment="end" onClick={() => removeitem(item.itemid, props.orderid)}>Remove</Button>
-                                </TableCell>
-                            </TableRow>
-                            )
-                        }
-                </TableBody>
-            </Table>
-            <h2 className='current-order__price'>Order cost: £{(props.pricetotal * (1 + tip)).toFixed(2)}</h2>
-            </div>
-        )
-    }
 
     async function removeitem(itemid, orderid) {
         setIsLoading(true);
-        const fetchdata = async () => {
-            var json = [{"name": "Nothing yet", "id": 1, "categoryId": "none"}];
-            var data = await fetch(props.orderapiurl + '/order/' + orderid + '/removeitem/' + itemid)
-                .catch(console.error);
-            json = await data.json()
-                .catch(console.error);
-            console.log(json);
-        };
-        fetchdata()
-            .catch(console.error);
-        props.setRender(Date.now())
+        try {
+            const data = await fetch(props.orderapiurl + '/order/' + orderid + '/removeitem/' + itemid);
+            await data.json();
+        } catch (e) {
+            console.error(e);
+        }
+        props.setRender(Date.now());
     }
 
     return (
@@ -77,7 +71,7 @@ const CurrentOrder = (props) => {
                 showToolbar={false}
             />
         ) : (
-            <OrderList itemdetails={myOrder.itemdetails} pricetotal={myOrder.pricetotal} orderid={myOrder.orderid}/>
+            <OrderList itemdetails={myOrder.itemdetails} pricetotal={myOrder.pricetotal} orderid={myOrder.orderid} onRemove={removeitem}/>
         )}
         <p>A {tip*100}% tip has been added to your total price.</p>
     </div>)
