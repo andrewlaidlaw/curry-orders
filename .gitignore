@@ -11,3 +11,4 @@ frontend/yarn.lock
 # menu-population test/inspection scripts
 menu-population/_*.py
 menu-population/__pycache__/
+menureader/__pycache__/

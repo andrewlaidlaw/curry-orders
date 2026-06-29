@@ -14,7 +14,7 @@ const mongoUser = process.env.DATABASE_USER;
 const mongoPassword = process.env.DATABASE_PASSWORD;
 //const mongoCollection = process.env.database_collection;
 
-const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api"
+const menuapiurl = process.env.MENUAPIURL || "http://localhost:8081/api/"
 
 // const mongoDatabase = "orders";
 const mongoCollection = "orders";
